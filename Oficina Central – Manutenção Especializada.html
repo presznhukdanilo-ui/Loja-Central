@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oficina Central – Manutenção Especializada</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110e;--wood:#2a1d12;--ember:#e8801a;--gold:#f5b81c;--paper:#f1ebdd;--ink:#1d1a16;--line:#9b9484;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:#eee;font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,.os{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0}
+a{color:inherit}
+.hero{background:radial-gradient(ellipse at 50% 0,#4a3220 0,var(--wood) 45%,#0d0a07 100%);text-align:center;padding:40px 20px 56px;border-bottom:4px solid var(--ember)}
+.logo{width:120px;height:120px;margin:0 auto 6px;display:block}
+.brand{font:700 22px Oswald,sans-serif;letter-spacing:.06em;color:#fff}
+.hero h1{font-size:clamp(22px,4.4vw,40px);color:#fff;margin-top:22px;line-height:1.1}
+.hero h1 b{color:var(--ember)}
+.hero h2{font-size:clamp(34px,8vw,76px);color:var(--gold);line-height:1;margin-top:6px;text-shadow:0 3px 0 #000}
+.hero p{max-width:560px;margin:20px auto 28px;color:#d8cdbb}
+.btn{display:inline-block;background:var(--ember);color:#1a0f05;font:700 18px Oswald,sans-serif;text-transform:uppercase;padding:13px 28px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--gold)}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold);margin-left:10px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.servicos{padding:48px 0 8px}
+.servicos h3{font-size:26px;color:var(--gold);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.grid li{border-left:4px solid var(--ember);background:#1f1812;padding:14px 16px}
+.grid strong{display:block;font:500 19px Oswald,sans-serif;text-transform:uppercase;color:#fff}
+.grid span{color:#b9ad9a;font-size:15px}
+.bloco{margin:44px auto;background:var(--paper);color:var(--ink);border:1px solid #000;box-shadow:0 0 0 6px #3a2a1a,0 20px 50px #000;padding:24px 22px 28px}
+.titulo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.titulo h3{background:#17120d;color:#fff;font-size:24px;padding:8px 22px;border-radius:8px}
+.num{display:flex;align-items:center;gap:6px;font:700 17px Oswald,sans-serif}
+.num input{width:120px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:18px 0 0;padding:6px 14px 14px;min-width:0}
+legend{background:#17120d;color:#fff;font:700 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:4px 14px;border-radius:3px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin-top:10px}
+label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;color:#4a443a}
+input,textarea,select{width:100%;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 2px;border-radius:0}
+textarea{border:1px solid var(--line);border-radius:4px;background:repeating-linear-gradient(transparent 0 27px,#c9c2b0 27px 28px);line-height:28px;padding:0 8px;resize:vertical}
+.prio{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}
+.prio label{display:flex;align-items:center;gap:6px;text-transform:none;font-size:15px;font-weight:400}
+.prio input{width:auto}
+.assin{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;text-align:center;font-size:12px}
+.assin div{border-top:1px solid #000;padding-top:6px;font-weight:600;text-transform:uppercase}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;justify-content:center}
+.acoes .btn.alt{color:var(--ink);border-color:var(--ink);margin:0}
+.msg{text-align:center;margin-top:12px;font-weight:600;min-height:1.4em}
+footer{background:#000;border-top:4px solid var(--ember);text-align:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+.contato{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font-weight:600}
+footer p{margin:14px 0 0;font:500 17px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+@media(max-width:560px){.btn.alt{margin:12px 0 0}.assin{grid-template-columns:1fr}}
+.tabs{display:flex;justify-content:center;gap:8px;background:#000;padding:10px;border-bottom:1px solid #3a2a1a}
+.tabs button{font:500 16px Oswald,sans-serif;text-transform:uppercase;background:transparent;color:#d8cdbb;border:2px solid transparent;padding:8px 18px;border-radius:4px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
+.tabs button:focus-visible,.pb select:focus-visible,.del:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#admin{padding-top:36px;padding-bottom:48px}
+#admin h3{font-size:28px;color:var(--gold)}
+.cont{color:#b9ad9a;margin:4px 0 18px}
+.vazio{background:#1f1812;border-left:4px solid var(--ember);padding:16px}
+.pedido{background:var(--paper);color:var(--ink);border-left:6px solid var(--ember);padding:14px 16px;margin-bottom:14px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:20px}
+.pri{font:700 13px Oswald,sans-serif;text-transform:uppercase;background:#17120d;color:#fff;padding:3px 12px;border-radius:3px}
+.pri-urgente{background:#b3261e}.pri-alta{background:#b85c00}
+.lin{margin:2px 0;font-size:15px}
+.desc{margin:10px 0;padding:8px 10px;background:#e6dfcd;white-space:pre-wrap}
+.pb{display:flex;gap:10px;align-items:center;margin-top:10px}
+.pb select{width:auto;border:1px solid var(--line);padding:6px 8px;background:#fff}
+.del{font:600 14px 'Source Sans 3',sans-serif;background:transparent;color:#b3261e;border:1px solid #b3261e;border-radius:4px;padding:6px 12px;cursor:pointer}
+@media print{body{background:#fff}.hero,.servicos,footer,.acoes,.msg,.tabs,#admin{display:none}.bloco{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logotipo Oficina Central">
+    <g fill="#c9c9c9" stroke="#555" stroke-width="2">
+      <circle cx="60" cy="60" r="44"/>
+      <g id="d"><rect x="52" y="6" width="16" height="16" rx="3"/></g>
+      <use href="#d" transform="rotate(45 60 60)"/><use href="#d" transform="rotate(90 60 60)"/><use href="#d" transform="rotate(135 60 60)"/>
+      <use href="#d" transform="rotate(180 60 60)"/><use href="#d" transform="rotate(225 60 60)"/><use href="#d" transform="rotate(270 60 60)"/><use href="#d" transform="rotate(315 60 60)"/>
+    </g>
+    <circle cx="60" cy="60" r="32" fill="#1a1510" stroke="var(--ember)" stroke-width="3"/>
+    <path d="M44 76 L76 44 M44 44 L76 76" stroke="#ddd" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div class="brand">OFICINA CENTRAL</div>
+  <h1><b>Oficina</b> de motores e equipamentos</h1>
+  <h2>Manutenção especializada</h2>
+  <p>Diagnóstico, reparo e revisão de motores e equipamentos. Abra seu pedido de serviço abaixo e a equipe retorna com o orçamento.</p>
+  <a class="btn" href="#pedido">Abrir pedido de serviço</a>
+  <a class="btn alt" href="#contato">Contato</a>
+</header>
+
+<nav class="tabs" aria-label="Seções">
+  <button type="button" id="tabSite" aria-selected="true">Pedido de serviço</button>
+  <button type="button" id="tabAdmin" aria-selected="false" hidden>Pedidos (administração)</button>
+</nav>
+
+<main class="wrap" id="site">
+  <section class="servicos">
+    <h3>O que fazemos</h3>
+    <ul class="grid">
+      <li><strong>Motores</strong><span>Revisão, retífica e troca de peças.</span></li>
+      <li><strong>Equipamentos</strong><span>Manutenção corretiva e preventiva.</span></li>
+      <li><strong>Diagnóstico</strong><span>Avaliação técnica antes de qualquer reparo.</span></li>
+      <li><strong>Urgências</strong><span>Prioridade para máquinas paradas.</span></li>
+    </ul>
+  </section>
+
+  <form class="bloco" id="pedido" autocomplete="off">
+    <div class="titulo">
+      <h3>Bloco de pedido de serviço</h3>
+      <div class="num">Nº <input name="numero" aria-label="Número do pedido"></div>
+    </div>
+
+    <fieldset>
+      <legend>Dados do pedido</legend>
+      <div class="row">
+        <div><label for="data">Data do pedido</label><input id="data" type="date" name="data"></div>
+        <div><label for="hora">Hora</label><input id="hora" type="time" name="hora"></div>
+      </div>
+      <div class="row">
+        <div><label for="sol">Solicitante</label><input id="sol" name="solicitante" required></div>
+        <div><label for="emp">Empresa / Cliente</label><input id="emp" name="empresa"></div>
+      </div>
+      <div class="row">
+        <div><label for="tel">Telefone / Contato</label><input id="tel" type="tel" name="telefone" placeholder="(42) 9920-1459"></div>
+        <div><label for="mail">E-mail</label><input id="mail" type="email" name="email"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dados do equipamento</legend>
+      <div class="row">
+        <div><label for="eq">Equipamento</label><input id="eq" name="equipamento" required></div>
+        <div><label for="marca">Marca</label><input id="marca" name="marca"></div>
+        <div><label for="mod">Modelo</label><input id="mod" name="modelo"></div>
+        <div><label for="serie">Nº série / patrimônio</label><input id="serie" name="serie"></div>
+        <div><label for="loc">Localização</label><input id="loc" name="localizacao"></div>
+        <div><label for="hf">Hora de funcionamento</label><input id="hf" name="horas"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Descrição do serviço solicitado</legend>
+      <textarea name="descricao" rows="5" aria-label="Descrição do serviço solicitado" required></textarea>
+      <div class="row">
+        <div>
+          <label>Prioridade</label>
+          <div class="prio">
+            <label><input type="radio" name="prioridade" value="Baixa"> Baixa</label>
+            <label><input type="radio" name="prioridade" value="Média" checked> Média</label>
+            <label><input type="radio" name="prioridade" value="Alta"> Alta</label>
+            <label><input type="radio" name="prioridade" value="Urgente"> Urgente</label>
+          </div>
+        </div>
+        <div><label for="prazo">Data desejada para execução</label><input id="prazo" type="date" name="prazo"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Observações</legend>
+      <textarea name="obs" rows="3" aria-label="Observações"></textarea>
+    </fieldset>
+
+    <div class="acoes">
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      <button class="btn alt" type="button" id="imp">Imprimir</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</main>
+
+<section class="wrap" id="admin" hidden>
+  <h3>Pedidos recebidos</h3>
+  <p id="cont" class="cont"></p>
+  <div id="lista" aria-live="polite">Carregando pedidos...</div>
+</section>
+
+<footer id="contato">
+  <div class="contato">
+    <span>WhatsApp: <a href="https://wa.me/554299201459">(42) 9920-1459</a></span>
+    <span>Timbó Grande - SC</span>
+    <a href="mailto:presznhukdanilo@gmail.com">presznhukdanilo@gmail.com</a>
+  </div>
+  <p>Compromisso com a qualidade e a confiança!</p>
+</footer>
+
+<script>
+const f=document.getElementById('pedido'),msg=document.getElementById('msg');
+const d=new Date(),p=n=>String(n).padStart(2,'0');
+f.data.value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+f.hora.value=p(d.getHours())+':'+p(d.getMinutes());
+document.getElementById('imp').onclick=()=>window.print();
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+async function salvar(d){try{if(!window.claude)return;const db=await claude.use('db');if(!db)return;await db.collection('pedidos').add(Object.assign({status:'Novo',criado:Date.now()},d));msg.textContent='Pedido registrado e pronto para envio no WhatsApp.'}catch(e){}}
+const tS=document.getElementById('tabSite'),tA=document.getElementById('tabAdmin'),sS=document.getElementById('site'),sA=document.getElementById('admin'),lista=document.getElementById('lista'),cont=document.getElementById('cont');
+let dbA=null,ligado=false;
+function aba(adm){sS.hidden=adm;sA.hidden=!adm;tS.setAttribute('aria-selected',String(!adm));tA.setAttribute('aria-selected',String(adm));scrollTo(0,0);if(adm&&!ligado)ouvir()}
+tS.onclick=()=>aba(false);tA.onclick=()=>aba(true);
+function ouvir(){ligado=true;const t=setTimeout(()=>{lista.textContent='Não foi possível carregar os pedidos.'},10000);
+ dbA.collection('pedidos').onSnapshot(s=>{clearTimeout(t);desenhar(s.docs.map(x=>Object.assign({id:x.id},x.data())))},e=>{clearTimeout(t);lista.textContent='Sem permissão para ver os pedidos.'})}
+function desenhar(a){a.sort((x,y)=>(y.criado||0)-(x.criado||0));lista.textContent='';cont.textContent=a.length+(a.length===1?' pedido':' pedidos');
+ if(!a.length){lista.appendChild(el('p','vazio','Nenhum pedido recebido ainda.'));return}
+ a.forEach(p=>{const c=el('article','pedido');
+  const h=el('div','ph');h.appendChild(el('strong','os','Pedido '+(p.numero||'sem número')));h.appendChild(el('span','pri pri-'+String(p.prioridade||'').toLowerCase(),p.prioridade||'-'));c.appendChild(h);
+  [['Data',(p.data||'-')+' '+(p.hora||'')],['Solicitante',p.solicitante],['Empresa',p.empresa],['Telefone',p.telefone],['E-mail',p.email],['Equipamento',[p.equipamento,p.marca,p.modelo].filter(Boolean).join(' / ')],['Série / patrimônio',p.serie],['Localização',p.localizacao],['Horas de funcionamento',p.horas],['Execução desejada',p.prazo]].forEach(([k,v])=>{if(v&&String(v).trim()){const r=el('p','lin');r.appendChild(el('b',null,k+': '));r.appendChild(document.createTextNode(v));c.appendChild(r)}});
+  c.appendChild(el('p','desc',p.descricao||''));
+  if(p.obs)c.appendChild(el('p','lin','Obs.: '+p.obs));
+  const b=el('div','pb'),s=el('select');s.setAttribute('aria-label','Situação do pedido');['Novo','Em andamento','Concluído'].forEach(o=>{const op=el('option',null,o);op.value=o;if(o===(p.status||'Novo'))op.selected=true;s.appendChild(op)});
+  s.onchange=()=>dbA.doc('pedidos/'+p.id).update({status:s.value}).catch(()=>{});
+  const d=el('button','del','Excluir');d.type='button';d.onclick=()=>{if(confirm('Excluir este pedido?'))dbA.doc('pedidos/'+p.id).delete().catch(()=>{})};
+  b.appendChild(s);b.appendChild(d);c.appendChild(b);lista.appendChild(c)})}
+(async()=>{try{if(!window.claude)return;const u=await claude.use('user');if(!u||!(await u.canEdit()))return;const db=await claude.use('db');if(!db)return;dbA=db;tA.hidden=false}catch(e){}})();
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=n=>(f.elements[n].value||'-').trim()||'-';
+  const t=['*PEDIDO DE SERVIÇO – OFICINA CENTRAL*','Nº: '+v('numero'),'Data: '+v('data')+' '+v('hora'),
+    'Solicitante: '+v('solicitante'),'Empresa: '+v('empresa'),'Telefone: '+v('telefone'),'E-mail: '+v('email'),'',
+    '*Equipamento*: '+v('equipamento'),'Marca: '+v('marca'),'Modelo: '+v('modelo'),'Série/Patrimônio: '+v('serie'),
+    'Localização: '+v('localizacao'),'Horas: '+v('horas'),'',
+    '*Serviço*: '+v('descricao'),'Prioridade: '+f.prioridade.value,'Execução desejada: '+v('prazo'),'Obs.: '+v('obs')].join('\n');
+  const dados={};['numero','data','hora','solicitante','empresa','telefone','email','equipamento','marca','modelo','serie','localizacao','horas','descricao','prazo','obs'].forEach(n=>dados[n]=f.elements[n].value.trim());dados.prioridade=f.prioridade.value;
+  window.open('https://wa.me/554299201459?text='+encodeURIComponent(t),'_blank','noopener');
+  msg.textContent='Pedido pronto para envio no WhatsApp.';
+  salvar(dados);
+});
+</script>
+</body>
+</html>
